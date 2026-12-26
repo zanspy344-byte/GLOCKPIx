@@ -1,0 +1,23 @@
+name: Build GLOCKPIX Player APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.2.2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Export debug APK
+        run: |
+          mkdir -p build
+          godot --headless --verbose --export-debug "Android" build/glockpix-player.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glockpix-player-apk
+          path: build/*.apk
